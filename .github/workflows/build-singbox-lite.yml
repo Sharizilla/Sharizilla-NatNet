@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Upstream SagerNet/sing-box git tag (e.g. v1.14.6)"
+        description: "Upstream SagerNet/sing-box git tag (e.g. v1.14.9)"
         required: true
-        default: "v1.14.6"
+        default: "v1.14.9"
 
 permissions:
   contents: write
@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: SagerNet/sing-box
-          ref: ${{ inputs.version || 'v1.14.6' }}
+          ref: ${{ inputs.version || 'v1.14.9' }}
           fetch-depth: 1
 
       - name: Setup Go from go.mod
@@ -30,7 +30,7 @@ jobs:
 
       - name: Build static minimal linux/amd64 & linux/arm64 binaries
         env:
-          VER: ${{ inputs.version || 'v1.14.6' }}
+          VER: ${{ inputs.version || 'v1.14.9' }}
         run: |
           set -euo pipefail
           CLEAN_VER="${VER#v}"
@@ -66,7 +66,7 @@ jobs:
                 "listen": "127.0.0.1:10085",
                 "stats": {
                   "enabled": true,
-                  "inbounds": ["hy2-in"],
+                  "inbounds": ["hy2-in", "anytls-in"],
                   "users": ["u_admin", "u_1"]
                 }
               }
@@ -77,6 +77,21 @@ jobs:
                 "tag": "hy2-in",
                 "listen": "127.0.0.1",
                 "listen_port": 18443,
+                "users": [
+                  {"name": "u_admin", "password": "testpass_admin"},
+                  {"name": "u_1", "password": "testpass_u1"}
+                ],
+                "tls": {
+                  "enabled": true,
+                  "certificate_path": "/tmp/test.crt",
+                  "key_path": "/tmp/test.key"
+                }
+              },
+              {
+                "type": "anytls",
+                "tag": "anytls-in",
+                "listen": "127.0.0.1",
+                "listen_port": 18444,
                 "users": [
                   {"name": "u_admin", "password": "testpass_admin"},
                   {"name": "u_1", "password": "testpass_u1"}
@@ -123,7 +138,7 @@ jobs:
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          VER: ${{ inputs.version || 'v1.14.6' }}
+          VER: ${{ inputs.version || 'v1.14.9' }}
         run: |
           set -euo pipefail
           if gh release view "$VER" -R "${{ github.repository }}" >/dev/null 2>&1; then
