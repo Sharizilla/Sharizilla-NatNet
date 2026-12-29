@@ -1,0 +1,5 @@
+# Ensure POSIX shell scripts and init templates always use LF line endings on all OSes
+*.sh text eol=lf
+*.init text eol=lf
+*.service text eol=lf
+*.timer text eol=lf

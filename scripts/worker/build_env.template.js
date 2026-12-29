@@ -1,0 +1,16 @@
+// 编译期由 update_worker_portal.py 渲染注入的轻量配置模块（源码零明文凭据）
+export const FALLBACK_WHITELIST_MAP = __WHITELIST_JSON__;
+export const FALLBACK_ADMIN_KEY = __ADMIN_KEY_JSON__;
+export const FALLBACK_REPORT_SECRET = __REPORT_SECRET_JSON__;
+export const FALLBACK_NODES = __NODES_JSON__;
+export const FALLBACK_ACCOUNTS_MAP = __ACCOUNTS_JSON__;
+export const FALLBACK_VMS_META = __VMS_META_JSON__;
+export const FALLBACK_RELAY_POOLS_META = __RELAY_POOLS_META_JSON__;
+export const SECRET_MANIFEST = __SECRET_MANIFEST_JSON__;
+
+export const ROOT_DOMAIN = __ROOT_DOMAIN_JSON__;
+export const CUSTOM_HOSTNAME = __CUSTOM_HOSTNAME_JSON__;
+export const PORTAL_DIRECT_IPS = __PORTAL_DIRECT_IPS_JSON__;
+export const IPV6_DIRECT_HOSTS = __IPV6_DIRECT_HOSTS_JSON__;
+export const EXTRA_IPV6_DIRECT_CIDRS = __IPV6_DIRECT_CIDRS_JSON__;
+export const STORAGE_MODE = __STORAGE_MODE_JSON__;
